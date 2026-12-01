@@ -1,0 +1,105 @@
+{
+    "run_id": "20261202_002538_0f8dbb",
+    "timestamp": "2026-12-02T00:26:32+07:00",
+    "backend_info": {
+        "mlp_backend": "PyTorch (torch.nn.Module)",
+        "backend_key": "torch",
+        "has_pytorch": true,
+        "numpy": "2.4.6",
+        "baseline_backend": "scikit-learn 1.9.1",
+        "device": "cpu"
+    },
+    "seed_info": {
+        "seed": 42,
+        "numpy": "2.4.6",
+        "torch": "2.15.0+cpu"
+    },
+    "data_shapes": {
+        "X_train_scaled": [
+            1168,
+            301
+        ],
+        "X_train_sub": [
+            934,
+            301
+        ],
+        "X_val_scaled": [
+            234,
+            301
+        ],
+        "X_test_scaled": [
+            292,
+            301
+        ]
+    },
+    "preprocess": {
+        "n_total": 1460,
+        "n_train": 1168,
+        "n_test": 292,
+        "n_train_sub": 934,
+        "n_val": 234,
+        "n_raw_features": 79,
+        "n_features_after_encoding": 301,
+        "n_numeric_features": 36,
+        "n_categorical_features": 43,
+        "dropped_columns": [],
+        "log_target": true,
+        "test_size": 0.2,
+        "validation_split": 0.2,
+        "random_state": 42,
+        "scaler_samples_seen": 1168,
+        "leakage_free_verified": true
+    },
+    "mlp_architecture": {
+        "architecture_name": "Sequential_MLP_Regressor",
+        "layers": [
+            {
+                "name": "input_layer",
+                "units": 301,
+                "activation": "none"
+            },
+            {
+                "name": "hidden_layer_1",
+                "units": 128,
+                "activation": "relu"
+            },
+            {
+                "name": "hidden_layer_2",
+                "units": 64,
+                "activation": "relu"
+            },
+            {
+                "name": "hidden_layer_3",
+                "units": 32,
+                "activation": "relu"
+            },
+            {
+                "name": "output_layer",
+                "units": 1,
+                "activation": "linear"
+            }
+        ],
+        "optimizer": "adam",
+        "learning_rate": 0.001,
+        "l2_lambda": 0.001,
+        "dropout_rate": 0.1,
+        "batch_size": 32,
+        "loss": "mean_squared_error",
+        "n_parameters": 49025
+    },
+    "training": {
+        "epochs_configured": 300,
+        "epochs_run": 46,
+        "best_epoch": 21,
+        "best_val_mse_log": 0.016788136313462338,
+        "final_train_loss": 0.008198561930602189,
+        "final_val_loss": 0.020751391724935203,
+        "target_scale": "log1p(SalePrice)"
+    },
+    "training_time_seconds": {
+        "MLP Regression": 30.4212,
+        "Linear Regression": 0.0976,
+        "Decision Tree": 0.0318,
+        "Random Forest": 0.3776
+    }
+}

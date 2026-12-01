@@ -1,0 +1,191 @@
+{
+    "run_id": "20261202_002538_0f8dbb",
+    "started_at": "2026-12-02T00:25:38+07:00",
+    "status": "SUCCESS",
+    "metadata": {
+        "seed_info": {
+            "seed": 42,
+            "numpy": "2.4.6",
+            "torch": "2.15.0+cpu"
+        },
+        "backend_info": {
+            "mlp_backend": "PyTorch (torch.nn.Module)",
+            "backend_key": "torch",
+            "has_pytorch": true,
+            "numpy": "2.4.6",
+            "baseline_backend": "scikit-learn 1.9.1",
+            "device": "cpu"
+        }
+    },
+    "steps": {
+        "DATA_LOADING": {
+            "status": "SUCCESS",
+            "updated_at": "2026-12-02T00:25:38+07:00",
+            "output": {
+                "n_samples": 1460,
+                "n_cols": 81,
+                "n_features": 79,
+                "n_numeric_features": 36,
+                "n_categorical_features": 43,
+                "target_column": "SalePrice",
+                "total_missing_values": 7829,
+                "columns_with_missing": 19,
+                "duplicate_records": 0,
+                "columns_over_threshold": {
+                    "PoolQC": 0.9952,
+                    "MiscFeature": 0.963,
+                    "Alley": 0.9377,
+                    "Fence": 0.8075,
+                    "MasVnrType": 0.5973,
+                    "FireplaceQu": 0.4726
+                },
+                "target_min": 34900.0,
+                "target_max": 755000.0,
+                "source": {
+                    "path": "data/raw/train.csv",
+                    "n_rows": 1460,
+                    "n_cols": 81,
+                    "matches_kaggle_shape": true
+                }
+            },
+            "error": null
+        },
+        "EDA": {
+            "status": "SUCCESS",
+            "updated_at": "2026-12-02T00:25:58+07:00",
+            "output": {
+                "n_samples": 1460,
+                "n_features": 79,
+                "target_skew": 1.8828757597682118,
+                "target_log_skew": 0.12134661989686531,
+                "saved_figures": [
+                    "reports/figures/target_distribution.png",
+                    "reports/figures/20261202_002538_0f8dbb/eda/target_distribution.png",
+                    "reports/figures/correlation_heatmap.png",
+                    "reports/figures/20261202_002538_0f8dbb/eda/correlation_heatmap.png",
+                    "reports/figures/feature_distributions.png",
+                    "reports/figures/20261202_002538_0f8dbb/eda/feature_distributions.png",
+                    "reports/figures/feature_target_relationships.png",
+                    "reports/figures/20261202_002538_0f8dbb/eda/feature_target_relationships.png"
+                ]
+            },
+            "error": null
+        },
+        "PREPROCESSING": {
+            "status": "SUCCESS",
+            "updated_at": "2026-12-02T00:26:00+07:00",
+            "output": {
+                "n_total": 1460,
+                "n_train": 1168,
+                "n_test": 292,
+                "n_train_sub": 934,
+                "n_val": 234,
+                "n_raw_features": 79,
+                "n_features_after_encoding": 301,
+                "n_numeric_features": 36,
+                "n_categorical_features": 43,
+                "dropped_columns": [],
+                "log_target": true,
+                "test_size": 0.2,
+                "validation_split": 0.2,
+                "random_state": 42,
+                "scaler_samples_seen": 1168,
+                "leakage_free_verified": true
+            },
+            "error": null
+        },
+        "TRAINING": {
+            "status": "SUCCESS",
+            "updated_at": "2026-12-02T00:26:39+07:00",
+            "output": {
+                "training": {
+                    "epochs_configured": 300,
+                    "epochs_run": 46,
+                    "best_epoch": 21,
+                    "best_val_mse_log": 0.016788136313462338,
+                    "final_train_loss": 0.008198561930602189,
+                    "final_val_loss": 0.020751391724935203,
+                    "target_scale": "log1p(SalePrice)"
+                },
+                "training_time_seconds": {
+                    "MLP Regression": 30.4212,
+                    "Linear Regression": 0.0976,
+                    "Decision Tree": 0.0318,
+                    "Random Forest": 0.3776
+                },
+                "saved_figures": [
+                    "reports/figures/train_val_test_split.png",
+                    "reports/figures/20261202_002538_0f8dbb/training/train_val_test_split.png",
+                    "reports/figures/mlp_training_loss_curve.png",
+                    "reports/figures/20261202_002538_0f8dbb/training/mlp_training_loss_curve.png",
+                    "reports/figures/mlp_train_vs_val_loss.png",
+                    "reports/figures/20261202_002538_0f8dbb/training/mlp_train_vs_val_loss.png",
+                    "reports/figures/training_time_comparison.png",
+                    "reports/figures/20261202_002538_0f8dbb/training/training_time_comparison.png"
+                ],
+                "n_parameters": 49025
+            },
+            "error": null
+        },
+        "EVALUATION": {
+            "status": "SUCCESS",
+            "updated_at": "2026-12-02T00:30:26+07:00",
+            "output": {
+                "test_samples": 292,
+                "train_samples": 1168,
+                "best_models": {
+                    "best_by_mse": {
+                        "model": "Linear Regression",
+                        "value": 524508113.6486
+                    },
+                    "best_by_rmse": {
+                        "model": "Linear Regression",
+                        "value": 22902.1421
+                    },
+                    "best_by_mae": {
+                        "model": "Linear Regression",
+                        "value": 15075.5727
+                    },
+                    "best_by_mape": {
+                        "model": "Linear Regression",
+                        "value": 9.2191
+                    },
+                    "best_by_r2": {
+                        "model": "Linear Regression",
+                        "value": 0.9316
+                    },
+                    "best_by_rmsle": {
+                        "model": "Linear Regression",
+                        "value": 0.1321
+                    }
+                },
+                "duration_seconds": 226.6035
+            },
+            "error": null
+        },
+        "REPORTING": {
+            "status": "SUCCESS",
+            "updated_at": "2026-12-02T00:30:37+07:00",
+            "output": {
+                "acceptance_pass": 14,
+                "acceptance_total": 14,
+                "html": "C:\\Users\\admin\\Downloads\\Lab4\\Lab04_ML_Ames\\reports\\LAB_04_REPORT.html",
+                "pdf": ""
+            },
+            "error": null
+        }
+    },
+    "finished_at": "2026-12-02T00:30:38+07:00",
+    "summary": {
+        "run_id": "20261202_002538_0f8dbb",
+        "seconds": 299.33,
+        "completed_steps": [
+            "DATA_LOADING",
+            "EDA",
+            "PREPROCESSING",
+            "TRAINING",
+            "EVALUATION",
+            "REPORTING"
+        ]
+    }
+}

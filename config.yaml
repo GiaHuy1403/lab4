@@ -1,0 +1,114 @@
+# ==============================================================================
+# CẤU HÌNH TRUNG TÂM DỰ ÁN LAB04: MULTILAYER PERCEPTRON REGRESSION
+# Bài toán: Dự đoán giá nhà (House Price Prediction - Ames Housing / Kaggle House Prices)
+# ==============================================================================
+
+project:
+  name: "LAB04_MLP_Regression_Ames"
+  title: "Multilayer Perceptron Regression — House Price Prediction (Ames Housing)"
+  course: "Machine Learning — Practice Exercise 4 (Artificial Neural Networks)"
+  version: "1.0.0"
+
+data:
+  dataset_name: "Ames Housing Dataset (Kaggle House Prices - Advanced Regression Techniques)"
+  raw_path: "data/raw/train.csv"
+  processed_dir: "data/processed"
+  id_column: "Id"
+  target_column: "SalePrice"
+  log_target: true                      # huấn luyện trên log1p(SalePrice), đánh giá lại bằng USD
+  test_size: 0.2
+  validation_split: 0.2
+  random_state: 42
+  missing_drop_threshold: 0.40          # chỉ áp cho cột SỐ (tính trên Train); cột phân loại: NA -> "None"
+
+preprocessing:
+  scaler_type: "StandardScaler"         # áp cho cột số
+  with_mean: true
+  with_std: true
+  numeric_imputer: "median"
+  categorical_imputer: "constant:None"  # Ames: NA = "không có" (không hồ bơi / hàng rào / hầm ...)
+  encoder: "OneHotEncoder"              # handle_unknown="ignore"
+  drop_duplicates: false
+
+mlp_model:
+  architecture_name: "Sequential_MLP_Regressor"
+  backend: "auto"                       # auto | torch | numpy  (auto: PyTorch nếu import được, ngược lại NumPy)
+  hidden_layers:
+    - units: 128
+      activation: "relu"
+      name: "hidden_layer_1"
+    - units: 64
+      activation: "relu"
+      name: "hidden_layer_2"
+    - units: 32
+      activation: "relu"
+      name: "hidden_layer_3"
+  output_layer:
+    units: 1
+    activation: "linear"
+    name: "output_layer"
+  optimizer: "adam"
+  learning_rate: 0.001
+  l2_lambda: 0.001
+  dropout_rate: 0.10
+  beta_1: 0.9
+  beta_2: 0.999
+  epsilon: 1.0e-8
+  loss: "mean_squared_error"
+  metrics:
+    - "mae"
+  epochs: 300
+  batch_size: 32
+  validation_split: 0.2
+  early_stopping:
+    enabled: true
+    monitor: "val_loss"
+    patience: 25
+    restore_best_weights: true
+    min_delta: 0.0001
+
+baseline_models:
+  linear_regression:
+    fit_intercept: true
+  decision_tree:
+    max_depth: 6
+    min_samples_split: 5
+    min_samples_leaf: 2
+    random_state: 42
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 4
+    min_samples_leaf: 2
+    max_features: "sqrt"
+    random_state: 42
+
+paths:
+  models_dir: "models"
+  logs_dir: "logs"
+  progress_dir: "progress_results"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  metrics_dir: "reports/metrics"
+  predictions_dir: "reports/predictions"
+  experiment_log_csv: "docs/experiment_logs.csv"
+  experiment_summary_md: "reports/experiment_summary.md"
+
+logging:
+  level: "INFO"
+  encoding: "utf-8"
+  figure_dpi: 200
+
+tuning_and_cv:
+  enabled: true
+  k_folds: 5
+  cv_epochs: 120
+  candidate_architectures:
+    - name: "MLP_Small"
+      hidden_units: [64, 32]
+    - name: "MLP_Baseline"
+      hidden_units: [128, 64, 32]
+    - name: "MLP_Wide"
+      hidden_units: [256, 128]
+    - name: "MLP_Deep"
+      hidden_units: [256, 128, 64, 32]
