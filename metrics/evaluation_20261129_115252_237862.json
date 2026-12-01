@@ -1,0 +1,159 @@
+{
+    "run_id": "20261129_115252_237862",
+    "test_samples": 292,
+    "train_samples": 1168,
+    "test_metrics": {
+        "MLP Regression": {
+            "MSE": 707274319.1606,
+            "RMSE": 26594.6295,
+            "MAE": 15562.5096,
+            "MAPE": 9.0798,
+            "R2": 0.9078,
+            "Max_Error": 219460.0866,
+            "Training_Time_Sec": 3.2414,
+            "Prediction_Time_Sec": 0.0009,
+            "RMSLE": 0.1312
+        },
+        "Linear Regression": {
+            "MSE": 524508113.6486,
+            "RMSE": 22902.1421,
+            "MAE": 15075.5727,
+            "MAPE": 9.2191,
+            "R2": 0.9316,
+            "Max_Error": 119187.4165,
+            "Training_Time_Sec": 0.0342,
+            "Prediction_Time_Sec": 0.0002,
+            "RMSLE": 0.1321
+        },
+        "Decision Tree": {
+            "MSE": 2052631258.2924,
+            "RMSE": 45305.9738,
+            "MAE": 27101.6821,
+            "MAPE": 15.6054,
+            "R2": 0.7324,
+            "Max_Error": 304140.8862,
+            "Training_Time_Sec": 0.0186,
+            "Prediction_Time_Sec": 0.0003,
+            "RMSLE": 0.2077
+        },
+        "Random Forest": {
+            "MSE": 1457618278.6556,
+            "RMSE": 38178.7674,
+            "MAE": 20046.874,
+            "MAPE": 11.7208,
+            "R2": 0.81,
+            "Max_Error": 378024.3233,
+            "Training_Time_Sec": 0.2452,
+            "Prediction_Time_Sec": 0.0074,
+            "RMSLE": 0.1705
+        }
+    },
+    "train_metrics": {
+        "MLP Regression": {
+            "MSE": 226747892.3097,
+            "RMSE": 15058.1504,
+            "MAE": 9118.2066,
+            "MAPE": 5.1795,
+            "R2": 0.962,
+            "Max_Error": 167290.7471,
+            "Training_Time_Sec": 3.2414,
+            "Prediction_Time_Sec": 0.0039,
+            "RMSLE": 0.0783
+        },
+        "Linear Regression": {
+            "MSE": 301773736.4405,
+            "RMSE": 17371.636,
+            "MAE": 10985.6154,
+            "MAPE": 6.3808,
+            "R2": 0.9494,
+            "Max_Error": 190187.9074,
+            "Training_Time_Sec": 0.0342,
+            "Prediction_Time_Sec": 0.0006,
+            "RMSLE": 0.0916
+        },
+        "Decision Tree": {
+            "MSE": 648171648.5943,
+            "RMSE": 25459.2154,
+            "MAE": 17882.0355,
+            "MAPE": 10.1422,
+            "R2": 0.8913,
+            "Max_Error": 152963.4741,
+            "Training_Time_Sec": 0.0186,
+            "Prediction_Time_Sec": 0.0005,
+            "RMSLE": 0.1328
+        },
+        "Random Forest": {
+            "MSE": 478602383.8312,
+            "RMSE": 21876.983,
+            "MAE": 12507.0878,
+            "MAPE": 6.8767,
+            "R2": 0.9198,
+            "Max_Error": 261631.6552,
+            "Training_Time_Sec": 0.2452,
+            "Prediction_Time_Sec": 0.0149,
+            "RMSLE": 0.0989
+        }
+    },
+    "best_models": {
+        "best_by_mse": {
+            "model": "Linear Regression",
+            "value": 524508113.6486
+        },
+        "best_by_rmse": {
+            "model": "Linear Regression",
+            "value": 22902.1421
+        },
+        "best_by_mae": {
+            "model": "Linear Regression",
+            "value": 15075.5727
+        },
+        "best_by_mape": {
+            "model": "MLP Regression",
+            "value": 9.0798
+        },
+        "best_by_r2": {
+            "model": "Linear Regression",
+            "value": 0.9316
+        },
+        "best_by_rmsle": {
+            "model": "MLP Regression",
+            "value": 0.1312
+        }
+    },
+    "saved_files": [
+        "reports/metrics/metrics_summary.csv",
+        "reports/metrics/test_metrics_comparison.csv",
+        "reports/metrics/kfold_cross_validation.csv",
+        "reports/metrics/mlp_architecture_tuning.csv",
+        "reports/metrics/kfold_error_analysis.csv",
+        "reports/metrics/model_summary.csv",
+        "reports/metrics/model_summary.json",
+        "reports/metrics/model_summary.txt",
+        "reports/predictions/test_predictions_20261129_115252_237862.csv",
+        "reports/predictions/test_predictions_latest.csv",
+        "docs/Model_Summary.md"
+    ],
+    "saved_figures": [
+        "reports/figures/actual_vs_predicted_all.png",
+        "reports/figures/20261129_115252_237862/evaluation/actual_vs_predicted_all.png",
+        "reports/figures/actual_vs_predicted_mlp.png",
+        "reports/figures/20261129_115252_237862/evaluation/actual_vs_predicted_mlp.png",
+        "reports/figures/residual_plot_all.png",
+        "reports/figures/20261129_115252_237862/evaluation/residual_plot_all.png",
+        "reports/figures/residual_distribution_all.png",
+        "reports/figures/20261129_115252_237862/evaluation/residual_distribution_all.png",
+        "reports/figures/model_comparison_mse.png",
+        "reports/figures/20261129_115252_237862/evaluation/model_comparison_mse.png",
+        "reports/figures/model_comparison_mae.png",
+        "reports/figures/20261129_115252_237862/evaluation/model_comparison_mae.png",
+        "reports/figures/model_comparison_mape.png",
+        "reports/figures/20261129_115252_237862/evaluation/model_comparison_mape.png",
+        "reports/figures/model_comparison_r2.png",
+        "reports/figures/20261129_115252_237862/evaluation/model_comparison_r2.png",
+        "reports/figures/kfold_cv_comparison.png",
+        "reports/figures/20261129_115252_237862/evaluation/kfold_cv_comparison.png",
+        "reports/figures/mlp_architecture_tuning.png",
+        "reports/figures/20261129_115252_237862/evaluation/mlp_architecture_tuning.png"
+    ],
+    "duration_seconds": 75.6024
+}

@@ -1,0 +1,118 @@
+{
+    "dataset_name": "Ames Housing Dataset (Kaggle House Prices - Advanced Regression Techniques)",
+    "n_samples": 1460,
+    "n_features": 79,
+    "n_numeric_features": 36,
+    "n_categorical_features": 43,
+    "target_column": "SalePrice",
+    "total_missing_values": 7829,
+    "columns_with_missing": 19,
+    "duplicate_records": 0,
+    "target_summary": {
+        "count": 1460.0,
+        "mean": 180921.1959,
+        "std": 79442.5029,
+        "min": 34900.0,
+        "25%": 129975.0,
+        "50%": 163000.0,
+        "75%": 214000.0,
+        "max": 755000.0
+    },
+    "target_skew": 1.8828757597682118,
+    "target_log_skew": 0.12134661989686531,
+    "correlation_with_target": {
+        "OverallQual": 0.791,
+        "GrLivArea": 0.7086,
+        "GarageCars": 0.6404,
+        "GarageArea": 0.6234,
+        "TotalBsmtSF": 0.6136,
+        "1stFlrSF": 0.6059,
+        "FullBath": 0.5607,
+        "TotRmsAbvGrd": 0.5337,
+        "YearBuilt": 0.5229,
+        "YearRemodAdd": 0.5071,
+        "GarageYrBlt": 0.4864,
+        "MasVnrArea": 0.4775,
+        "Fireplaces": 0.4669,
+        "BsmtFinSF1": 0.3864,
+        "LotFrontage": 0.3518,
+        "WoodDeckSF": 0.3244,
+        "2ndFlrSF": 0.3193,
+        "OpenPorchSF": 0.3159,
+        "HalfBath": 0.2841,
+        "LotArea": 0.2638,
+        "BsmtFullBath": 0.2271,
+        "BsmtUnfSF": 0.2145,
+        "BedroomAbvGr": 0.1682,
+        "ScreenPorch": 0.1114,
+        "PoolArea": 0.0924,
+        "MoSold": 0.0464,
+        "3SsnPorch": 0.0446,
+        "BsmtFinSF2": -0.0114,
+        "BsmtHalfBath": -0.0168,
+        "MiscVal": -0.0212,
+        "LowQualFinSF": -0.0256,
+        "YrSold": -0.0289,
+        "OverallCond": -0.0779,
+        "MSSubClass": -0.0843,
+        "EnclosedPorch": -0.1286,
+        "KitchenAbvGr": -0.1359
+    },
+    "columns_over_threshold": {
+        "PoolQC": 0.9952,
+        "MiscFeature": 0.963,
+        "Alley": 0.9377,
+        "Fence": 0.8075,
+        "MasVnrType": 0.5973,
+        "FireplaceQu": 0.4726
+    },
+    "missing_by_column": {
+        "PoolQC": 1453,
+        "MiscFeature": 1406,
+        "Alley": 1369,
+        "Fence": 1179,
+        "MasVnrType": 872,
+        "FireplaceQu": 690,
+        "LotFrontage": 259,
+        "GarageType": 81,
+        "GarageYrBlt": 81,
+        "GarageFinish": 81,
+        "GarageQual": 81,
+        "GarageCond": 81,
+        "BsmtExposure": 38,
+        "BsmtFinType2": 38,
+        "BsmtQual": 37,
+        "BsmtCond": 37,
+        "BsmtFinType1": 37,
+        "MasVnrArea": 8,
+        "Electrical": 1
+    },
+    "grlivarea_gt_4000": [
+        {
+            "GrLivArea": 4676,
+            "SalePrice": 184750
+        },
+        {
+            "GrLivArea": 4316,
+            "SalePrice": 755000
+        },
+        {
+            "GrLivArea": 4476,
+            "SalePrice": 745000
+        },
+        {
+            "GrLivArea": 5642,
+            "SalePrice": 160000
+        }
+    ],
+    "saved_figures": [
+        "reports/figures/target_distribution.png",
+        "reports/figures/20261202_002538_0f8dbb/eda/target_distribution.png",
+        "reports/figures/correlation_heatmap.png",
+        "reports/figures/20261202_002538_0f8dbb/eda/correlation_heatmap.png",
+        "reports/figures/feature_distributions.png",
+        "reports/figures/20261202_002538_0f8dbb/eda/feature_distributions.png",
+        "reports/figures/feature_target_relationships.png",
+        "reports/figures/20261202_002538_0f8dbb/eda/feature_target_relationships.png"
+    ]
+}

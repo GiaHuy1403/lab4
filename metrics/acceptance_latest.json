@@ -1,0 +1,86 @@
+[
+    {
+        "id": "AC01",
+        "name": "Clean Architecture",
+        "status": "PASS",
+        "evidence": "config.yaml, src/, data/, models/, reports/, docs/, notebooks/, tests/"
+    },
+    {
+        "id": "AC02",
+        "name": "Direct Local Dataset",
+        "status": "PASS",
+        "evidence": "Đọc trực tiếp data/raw/train.csv (1460 × 81), không tải qua API"
+    },
+    {
+        "id": "AC03",
+        "name": "Data Integrity Audit",
+        "status": "PASS",
+        "evidence": "36 số + 43 phân loại = 79 đặc trưng; 7,829 ô thiếu (NA phân loại = 'None'); 0 trùng lặp"
+    },
+    {
+        "id": "AC04",
+        "name": "Anti-Data-Leakage",
+        "status": "PASS",
+        "evidence": "scaler_samples_seen=1168 = n_train=1168; leakage_free_verified=True"
+    },
+    {
+        "id": "AC05",
+        "name": "Validation Isolation",
+        "status": "PASS",
+        "evidence": "Train_sub 934 + Val 234 = Train 1168; Test 292 khóa kín; 0 lệnh fit/train_mlp dùng X_test/y_test trong train.py & model_summary.py"
+    },
+    {
+        "id": "AC06",
+        "name": "MLP Architecture & Regularization",
+        "status": "PASS",
+        "evidence": "301→128→64→32→1 = 49,025 tham số, Adam lr=0.001, l2=0.001, dropout=0.1"
+    },
+    {
+        "id": "AC07",
+        "name": "Convergence & EarlyStopping",
+        "status": "PASS",
+        "evidence": "Best epoch 21/46 (cấu hình 300), best val MSE (log) = 0.01679"
+    },
+    {
+        "id": "AC08",
+        "name": "4-Model Benchmarking",
+        "status": "PASS",
+        "evidence": "MLP Regression, Linear Regression, Decision Tree, Random Forest"
+    },
+    {
+        "id": "AC09",
+        "name": "5-Metric Evaluation",
+        "status": "PASS",
+        "evidence": "MSE, RMSE, MAE, MAPE (%), R² (+ Max_Error, RMSLE) trên Train và Test"
+    },
+    {
+        "id": "AC10",
+        "name": "Single Figure Storage",
+        "status": "PASS",
+        "evidence": "18 biểu đồ tại reports/figures/ + 18 bản trong reports/figures/20261202_002538_0f8dbb/"
+    },
+    {
+        "id": "AC11",
+        "name": "End-to-End Automation",
+        "status": "PASS",
+        "evidence": "python run_lab04.py — Run 20261202_002538_0f8dbb; notebooks/lab04.ipynb"
+    },
+    {
+        "id": "AC12",
+        "name": "HTML/MD Report",
+        "status": "PASS",
+        "evidence": "LAB_04_REPORT.html/.md/.pdf, LAB_04_DESCRIPTION.md"
+    },
+    {
+        "id": "AC13",
+        "name": "Automated Unit Tests",
+        "status": "PASS",
+        "evidence": "pytest tests/test_lab04.py: 8 passed, 0 failed"
+    },
+    {
+        "id": "AC14",
+        "name": "K-Fold, Outlier & Summary",
+        "status": "PASS",
+        "evidence": "5-Fold CV (4 mô hình), tuning 4 kiến trúc, outlier audit, model_summary.csv/.txt/.json"
+    }
+]
